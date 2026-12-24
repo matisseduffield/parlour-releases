@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parlour · Host</title>
+<meta name="theme-color" content="#2B160C">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=8">
+<link rel="stylesheet" href="host.css?v=29">
+<link rel="stylesheet" href="secrets-tv.css?v=3">
+<link rel="stylesheet" href="race.css?v=3">
+<link rel="stylesheet" href="teams.css?v=3">
+</head>
+<body>
+<!-- Drawings used more than once. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="rays" viewBox="-60 -60 120 120">
+    <path d="M-7-34 0-58 7-34zM10.9-32.9 29-50.2 23-25.9zM25.9-23 50.2-29 32.9-10.9zM34-7 58 0 34 7zM32.9 10.9 50.2 29 25.9 23zM23 25.9 29 50.2 10.9 32.9zM7 34 0 58-7 34zM-10.9 32.9-29 50.2-23 25.9zM-25.9 23-50.2 29-32.9 10.9zM-34 7-58 0-34-7zM-32.9-10.9-50.2-29-25.9-23zM-23-25.9-29-50.2-10.9-32.9z"/>
+  </symbol>
+  <symbol id="sun" viewBox="-60 -60 120 120">
+    <use href="#rays" x="-60" y="-60" width="120" height="120" fill="#F0B12B"/>
+    <circle r="28" fill="#E9682A"/><circle r="15" fill="#F7E8C9"/>
+  </symbol>
+</svg>
+
+<!-- Scenery behind every screen: rainbow arcs in the corners, a sun, speed stripes. -->
+<div class="scene" aria-hidden="true">
+  <div class="bow bow-br"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bow bow-tl"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="sun"><use href="#sun"/></svg>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<main id="tv">
+
+  <!-- Opening a room -->
+  <section id="s-wait" class="screen centre">
+    <p class="wordmark big">Parlour</p>
+    <p class="note" id="wait-note">Opening a room…</p>
+    <button class="btn" id="wait-retry" hidden>Try again</button>
+  </section>
+
+  <!-- Lobby: join on your phone -->
+  <section id="s-lobby" class="screen lobby" hidden>
+    <div class="join">
+      <p class="wordmark">Parlour</p>
+      <!-- The way in, on the screen of a wood-cabinet television (scripts/art, scene "tv"). -->
+      <div class="set">
+        <img class="cabinet" src="art/tv.webp?v=1" width="900" height="753" alt="" draggable="false">
+        <div class="qr" id="qr" aria-hidden="true"></div>
+      </div>
+      <p class="join-how">Scan, or go to <strong id="join-url"></strong> and enter</p>
+      <p class="code" id="code"></p>
+    </div>
+    <div class="room">
+      <div class="players-head">
+        <h2>Players</h2>
+        <span class="count num" id="count"></span>
+        <span class="round-tag" id="round" hidden></span>
+        <span class="hint give-hint" id="give-hint" hidden></span>
+      </div>
+      <ul class="lobby-players" id="lobby-players"></ul>
+      <div class="empty" id="lobby-empty"><p>Who’s playing?</p><div class="crowd-pic" id="lobby-crowd" aria-hidden="true"></div></div>
+      <div class="go">
+        <button class="btn primary" id="pick" disabled>Pick a game</button>
+        <!-- On a phone, until somebody is in: whoever came to join, not to host. -->
+        <a class="btn" id="join-instead" href="/">Join instead</a>
+        <span class="hint" id="pick-hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The shelf: every game, and Play -->
+  <section id="s-shelf" class="screen shelf" hidden>
+    <header class="shelf-top">
+      <p class="wordmark">Parlour</p>
+      <p class="tops" id="tops"></p>
+      <p class="shelf-join"><span id="shelf-url"></span><b id="shelf-code"></b></p>
+    </header>
+    <div class="tiles" id="tiles"></div>
+    <p class="tile-line" id="tile-line"></p>
+    <!-- How long a game, and for the quiz its topics, with Play beside them. -->
+    <div class="shelf-foot">
+      <div class="play-bar"><button class="btn primary" id="start" disabled>Play</button></div>
+      <div class="settings">
+        <div class="blk">
+          <span class="label" id="lengths-label">Questions</span>
+          <div class="seg" id="lengths"></div>
+        </div>
+        <i class="rule" id="topics-rule" aria-hidden="true"></i>
+        <div class="blk topics-blk" id="topics-blk">
+          <span class="label">Topics</span>
+          <div class="now"><span class="now-tags" id="topics-now"></span><button class="chg" id="topics-change" type="button" aria-haspopup="dialog">Change</button></div>
+        </div>
+      </div>
+      <span class="hint" id="start-hint"></span>
+      <button class="btn" id="shelf-back">Players</button>
+    </div>
+  </section>
+
+  <!-- Question number and topic: the title card -->
+  <section id="s-intro" class="screen intro" hidden>
+    <div class="intro-art" id="intro-art" aria-hidden="true"></div>
+    <div class="disc">
+      <svg class="rays" aria-hidden="true"><use href="#rays"/></svg>
+      <p class="intro-n num" id="intro-n"></p>
+    </div>
+    <p class="intro-night num" id="intro-night" hidden></p>
+    <p class="intro-cat" id="intro-cat"></p>
+    <p class="intro-kind" id="intro-kind"></p>
+    <ol class="intro-how" id="intro-how" hidden></ol>
+    <p class="intro-double" id="intro-double" hidden>Last question · Double points</p>
+  </section>
+
+  <!-- The question, and then its answer -->
+  <section id="s-q" class="screen ask" hidden>
+    <div class="timer" id="q-timer"><i></i></div>
+    <header class="bar">
+      <p class="where" id="q-where"></p>
+      <div class="clock">
+        <div class="flip num" id="q-flip" aria-hidden="true"><b></b><b></b></div>
+        <span class="secs num" id="q-secs"></span>
+      </div>
+    </header>
+    <h1 class="question" id="q-text"></h1>
+    <div class="body" id="q-body"></div>
+    <p class="fact" id="q-fact" hidden></p>
+    <footer class="answered" id="q-answered"></footer>
+  </section>
+
+  <!-- Standings, and at the end the podium -->
+  <section id="s-board" class="screen board" hidden>
+    <h2 class="board-title" id="board-title"></h2>
+    <ol class="standings" id="standings"></ol>
+    <div class="next-up" id="next-up" hidden></div>
+    <ul class="awards" id="awards" hidden></ul>
+    <div class="end-actions" id="end-actions" hidden>
+      <button class="btn primary" id="again">Play again</button>
+      <button class="btn" id="fresh" hidden>Start fresh</button>
+      <button class="btn" id="new-room">New room</button>
+    </div>
+  </section>
+
+  <!-- Gone -->
+  <section id="s-gone" class="screen centre" hidden>
+    <p class="wordmark big">Parlour</p>
+    <p class="note" id="gone-note">This room has closed.</p>
+    <button class="btn primary" id="gone-new">Open a new room</button>
+  </section>
+
+</main>
+
+<!-- The channel change between screens. -->
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="controls" id="controls" hidden>
+  <button class="ctl" id="c-pause" title="Pause (Space)">Pause</button>
+  <button class="ctl" id="c-skip" title="Next">Next</button>
+  <button class="ctl" id="c-swap" title="Play another game instead" hidden>Skip game</button>
+  <button class="ctl hold" id="c-end" title="Hold to end the game">End</button>
+</div>
+<div class="corner">
+  <button class="ctl" id="c-sound" title="Sound (M)">Sound on</button>
+  <button class="ctl" id="c-music" title="Music" hidden>Music on</button>
+  <button class="ctl" id="c-voice" title="The host's voice">Host on</button>
+  <button class="ctl" id="c-full" title="Full screen (F)">Full screen</button>
+  <nav class="legal" id="legal" aria-label="Legal" hidden><a href="https://teloone.au/apps/parlour/privacy/" target="_blank" rel="noreferrer">Privacy</a><span aria-hidden="true">·</span><a href="https://teloone.au/apps/parlour/terms/" target="_blank" rel="noreferrer">Terms</a></nav>
+</div>
+<p class="paused" id="paused" hidden>Paused</p>
+<!-- For the winner. -->
+<div class="confetti" id="confetti" aria-hidden="true" hidden></div>
+<!-- The topics, over the lobby: what is picked in a line, then the headings in a column and the topics of one of them beside it (host.js draws all three from shared.js's groups). -->
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+  <div class="picker-card" id="picker-card" tabindex="-1">
+    <div class="picker-top"><h2 id="picker-title">Topics</h2><p class="picked" id="picker-count"></p></div>
+    <div class="picker-groups" id="picker-groups"></div>
+    <div class="picker-foot">
+      <button class="btn primary" id="picker-done" type="button">Done</button>
+      <button class="btn" id="picker-mix" type="button">Everyday mix</button>
+    </div>
+  </div>
+</div>
+<!-- Are you sure? Asked on the screen itself: End game (from the keys), Start fresh, removing someone. -->
+<div class="ask-sure" id="sure" role="alertdialog" aria-modal="true" aria-labelledby="sure-text" hidden>
+  <div class="sure-card">
+    <p id="sure-text"></p>
+    <div class="sure-actions">
+      <button class="btn primary" id="sure-yes" type="button"></button>
+      <button class="btn" id="sure-no" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+<p class="offline" id="offline" hidden>Reconnecting…</p>
+
+<script src="qrcode.js?v=4"></script>
+<script src="shared.js?v=22"></script>
+<script src="faces.js?v=3"></script>
+<script src="voice.js?v=2"></script>
+<script src="sound.js?v=8"></script>
+<script src="art.js?v=3"></script>
+<script src="bits.js?v=1"></script>
+<script src="secrets-tv.js?v=3"></script>
+<script src="race-tv.js?v=3"></script>
+<script src="crowd.js?v=1"></script>
+<script src="teams.js?v=1"></script>
+<script src="teams-tv.js?v=2"></script>
+<script src="crowd-tv.js?v=1"></script>
+<script src="party-tv.js?v=5"></script>
+<script src="host.js?v=32"></script>
+</body>
+</html>

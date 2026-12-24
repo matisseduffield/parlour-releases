@@ -1,0 +1,155 @@
+/* Teams and the audience, on the TV and the phones. */
+
+/* Four sides, each a colour light enough for the brown (--p) and a deep one to stand on (--t). */
+.pt0 { --p: #F79AB2; --t: #A83C5C; } .pt1 { --p: #6FD3BC; --t: #1F7064; }
+.pt2 { --p: #F6C445; --t: #96660F; } .pt3 { --p: #93C0F2; --t: #2F5F9A; }
+.pcrowd { --p: var(--cream); }
+.face.audience svg { display: block; width: 100%; height: 100%; }
+.mates > span { display: block; }
+.mates .none { display: block; width: 100%; height: 100%; }
+
+/* ---------- the TV: the lobby ---------- */
+/* How many teams, beside Pick a game. */
+.sides { display: grid; gap: .3rem; }
+.sides p { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin: 0; padding: 0 .4rem; }
+.sides [data-deal] { padding: 0; border: 0; background: none; color: var(--must); font-size: 1.05rem; font-weight: 700; }
+.sided .go { gap: 1.1rem; }
+.sided .go .btn { padding: 0 2.2rem; }
+body.at-sides[data-screen="s-lobby"] .sun { opacity: 0; }
+.sides[hidden], .sides [hidden] { display: none; }
+.sides .label { color: var(--muted); }
+.sides .seg { gap: .35rem; }
+.sides .seg button { width: 2.45rem; min-height: 2.35rem; font-size: 1.3rem; border-color: var(--line-strong); color: var(--cream); }
+.sides .seg [data-teams="0"] { width: 3.6rem; }
+.sides .seg button.on { border-color: var(--org); }
+@media (hover: hover) { .sides .seg button:not(.on):hover { border-color: var(--cream); color: var(--cream); } }
+/* A bench each: the name down its left end, and its players along it. */
+.lobby-players.benches { display: flex; flex-direction: column; justify-content: flex-start; gap: .7rem; }
+.lobby-players .bench { flex: none; display: grid; grid-template: 100% / 11rem minmax(0, 1fr); align-items: center; height: var(--bench); background: var(--t); overflow: hidden; }
+/* (Just dealt: the benches come up and everybody hops onto theirs.) */
+.dealt .bench { animation: rise .4s both; }
+.dealt .bench li { animation: pop .45s cubic-bezier(.2, .9, .3, 1.3) .12s both; }
+.dealt .bench li:nth-child(2n) { animation-delay: .2s; } .dealt .bench li:nth-child(3n) { animation-delay: .28s; }
+@media (hover: hover) { .lobby-players .bench:hover { background: var(--t); } }
+.bench-name { display: grid; gap: .2rem; align-self: center; margin: 0; padding: 0 .3rem 0 1.3rem; text-align: left; color: var(--cream); }
+.bench-name b { font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.02; text-shadow: .05em .06em 0 rgba(28, 13, 6, .45); }
+.bench-name span { font-size: 1.15rem; font-weight: 700; color: var(--must); }
+.bench ul { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); align-content: center; gap: 0 .4rem; min-width: 0; height: 100%; margin: 0; padding: .45rem .6rem .45rem 0; list-style: none; }
+.bench li { min-width: 0; background: none; }
+.bench .player { padding: 0; gap: 0; }
+.bench .player .name { color: var(--cream); line-height: 1.3; }
+.bench .tot { display: none; }
+@media (hover: hover) { .bench li:hover { background: rgba(28, 13, 6, .22); } }
+
+/* ---------- the TV: standings and the podium ---------- */
+.tops .mates { display: none; }
+.board.teams .standings.plain { width: min(100%, 52rem); gap: .8rem 1.6rem; }
+.board.teams .standings > li[data-k] { align-items: center; border-radius: 2.2rem; padding: .3em .9em .36em; }
+.board.teams .standings > li[data-k] .name { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+.board.teams .standings > li[data-k] .mates { width: auto; height: auto; margin: .1em 0 0; }
+.standings .mates, .rest .mates { display: flex; vertical-align: middle; }
+.standings .mates > span { width: 2.3em; height: 2.3em; margin-right: -.25em; }
+.standings .mates > span .face { width: 100%; height: 100%; margin: 0; }
+.board.teams .rest .mates > span { width: 3.4rem; height: 3.4rem; margin: 0 -.3rem; }
+/* (A fourth stands beside the podium.) */
+.board.teams.final .standings .rest li[data-k] { display: flex; flex-direction: column; align-items: center; gap: 0; font-size: 1.5rem; }
+.board.teams .rest .name { display: flex; flex-direction: column; align-items: center; }
+.board.teams .rest .mates { display: flex; flex-wrap: wrap; justify-content: center; width: auto; max-width: 13rem; height: auto; margin: 0; }
+.board.teams .rest .place { order: 1; font-size: 1.1rem; } .board.teams .rest .name { order: 0; } .board.teams .rest .score { order: 2; } .board.teams .rest .won { order: 3; font-size: 1.1rem; }
+/* On the podium the whole team stands on the block, closer together the more they are. */
+.board.teams .pods { min-width: 0; }
+.board.teams.final .standings li.pod { width: 15rem; }
+.board.teams.final .standings li.pod.winner { width: 19rem; }
+.board.teams.final .pods > ol { gap: .5rem; }
+.board.teams.final .standings.with-rest li.pod { width: 12.4rem; }
+.board.teams.final .standings.with-rest li.pod.winner { width: 16rem; }
+.board.teams.final .standings.with-rest li.pod .plate .face.mates.m4 { --m: calc(var(--pf, 1) * 3.9rem); }
+.board.teams.final .standings.with-rest li.pod.winner .plate .face.mates.m4 { --m: calc(var(--pf, 1) * 5rem); }
+.pod .mates:is(.m5, .m6) { max-width: calc(var(--m) * 2.5); margin-inline: auto; } .pod .mates:is(.m7, .m8, .m9) { max-width: calc(var(--m) * 3.3); margin-inline: auto; }
+.board.teams .pod .plate .face.mates { --m: calc(var(--pf, 1) * 5.6rem); display: flex; flex-wrap: wrap; justify-content: center; width: 100%; height: auto; margin-bottom: -.4rem; }
+.board.teams .pod.winner .plate .face.mates { --m: calc(var(--pf, 1) * 7.2rem); }
+.board.teams .pod .plate .mates .face { width: 100%; height: 100%; margin: 0; }
+.pod .mates > span { width: var(--m); height: var(--m); margin: 0 calc(var(--m) * -.12) 0; }
+.board.teams .pod .plate .face.mates:is(.m4, .m5, .m6) { --m: calc(var(--pf, 1) * 4.7rem); } .board.teams .pod.winner .plate .face.mates:is(.m4, .m5, .m6) { --m: calc(var(--pf, 1) * 6.2rem); }
+.board.teams .pod .plate .face.mates:is(.m7, .m8, .m9) { --m: calc(var(--pf, 1) * 3.9rem); } .board.teams .pod.winner .plate .face.mates:is(.m7, .m8, .m9) { --m: calc(var(--pf, 1) * 5rem); }
+.pod .mates:not(.m1, .m2, .m3) > span { margin-bottom: calc(var(--m) * -.22); }
+.pod .mates:not(.m1, .m2, .m3) { padding-bottom: calc(var(--m) * .22); }
+.board.teams .pod .plate { width: 100%; }
+
+/* ---------- the TV: the audience ---------- */
+.watching { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .8rem .18rem .5rem; border-radius: 99px; background: var(--surface-hi); color: var(--cream); font-size: 1rem; font-weight: 700; white-space: nowrap; animation: pop .4s cubic-bezier(.2, .9, .3, 1.3); }
+.watching[hidden] { display: none; }
+.watching .face { width: 1.5rem; height: 1.5rem; }
+/* What they clap, up from the bottom of the screen and gone before the top. */
+.cheers { position: fixed; z-index: 30; inset: 0; overflow: hidden; pointer-events: none; }
+.cheers i { position: absolute; left: var(--x); bottom: -5rem; width: 4rem; height: 4rem; margin-left: -2rem; animation: float 3.2s cubic-bezier(.2, .5, .4, 1) both; animation-delay: var(--lag); will-change: transform; }
+.cheers svg { display: block; width: 100%; height: 100%; }
+@keyframes float {
+  from { transform: translate(0, 0) scale(.3) rotate(-12deg); opacity: 0; }
+  12% { opacity: 1; }
+  40% { transform: translate(var(--sway), calc(var(--rise) * -.55)) scale(var(--big)) rotate(9deg); }
+  70% { opacity: 1; }
+  to { transform: translate(calc(var(--sway) * -.4), calc(var(--rise) * -1)) scale(var(--big)) rotate(-7deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cheers { display: none; } }
+
+@media (orientation: portrait), (max-height: 479px) {
+  .sides { justify-content: center; margin: .8rem 0 0; }
+  .lobby-players.benches { gap: .5rem; }
+  .lobby-players .bench { grid-template: auto auto / minmax(0, 1fr); height: auto; padding: .6rem 0 .3rem; }
+  .bench-name { display: flex; align-items: baseline; justify-content: space-between; padding: 0 1rem; }
+  .bench-name b { font-size: 1.35rem; }
+  .bench ul { height: auto; padding: .2rem .6rem .3rem; row-gap: .3rem; }
+  .bench li { height: 5.2rem; }
+  .board.teams.final .standings li.pod.pod { width: 31%; } .board.teams.final .standings li.pod.winner.winner { width: 37%; }
+  .board.teams .pod .plate .face.mates.mates { --m: calc(var(--pf, 1) * 2.6rem); }
+  .board.teams .pod.winner .plate .face.mates.mates { --m: calc(var(--pf, 1) * 3.2rem); }
+  .cheers i { width: 2.8rem; height: 2.8rem; }
+}
+
+/* ---------- phones: a team ---------- */
+/* The side they are on, in its colour, with everybody on it: tap for another. */
+.side-chip { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 68px; padding: 8px 14px 9px 20px; border: 0; border-radius: 24px; background: var(--t); color: var(--cream); text-align: left; touch-action: manipulation; }
+.side-chip > span:first-child { display: grid; flex: none; }
+.side-chip small { color: rgba(247, 232, 201, .85); font-size: .86rem; font-weight: 600; line-height: 1.2; }
+.side-chip b { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; white-space: nowrap; }
+.side-chip .mates { display: flex; justify-content: flex-end; flex: 1 1 0; min-width: 0; }
+.side-chip .mates > span { flex: 0 1 44px; min-width: 0; }
+.side-chip .mates > span:last-child { flex-shrink: 0; }
+.side-chip .mates .face { display: block; width: 44px; height: 44px; margin: 0; }
+.stage.sided > #l-others { display: none; }
+.side-list { display: grid; gap: 9px; padding: 6px 20px max(24px, env(safe-area-inset-bottom, 0px)); }
+.side-chip[aria-current] { box-shadow: 0 0 0 3px var(--org); }
+.side-chip[disabled] { opacity: .45; }
+.sheet .side-chip:focus-visible { outline-color: var(--brown); }
+#l-sides .row-hit { grid-template-columns: minmax(0, 1fr) auto; justify-content: stretch; }
+#l-sides .row-k { grid-column: 1; }
+#l-sides [hidden] { display: none; }
+#l-sides .seg button { min-width: 0; flex: 0 1 62px; padding: 0 6px; }
+.deal { position: relative; margin: -4px 0; padding: 4px 0; border: 0; background: none; color: #8F2C12; font-size: 1rem; font-weight: 700; }
+.deal::before { content: ""; position: absolute; inset: -8px -10px; }
+/* Under a result: the team's name over its place. */
+.stage.between .side-of, .stage.board .side-of { align-self: flex-start; }
+.side-of { align-self: center; padding: 3px 18px 6px; border-radius: 99px; background: var(--t); color: var(--cream); font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; }
+.hero.won.side-hero { width: 100%; height: 150px; }
+.hero.won.side-hero .face.mates { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; width: 100%; height: auto; }
+.side-hero .mates > span { width: 84px; height: 84px; margin: 0 -8px; }
+.hero.won.side-hero .mates .face { display: block; width: 100%; height: 100%; }
+.side-hero .mates:not(.m1, .m2, .m3) > span { width: 66px; height: 66px; margin-bottom: -10px; }
+
+/* ---------- phones: the audience ---------- */
+.link.watch { align-self: center; margin: -6px 0 -8px; }
+.looks .stage { padding-bottom: 10px; text-align: center; }
+.looks .stage.asks { text-align: left; }
+.looks .gang { flex: 0 1 220px; min-height: 0; margin: auto 0; }
+.looks .top .link { grid-column: 3 / -1; padding-right: 0; }
+.looks .top .link[hidden] { display: none; }
+.looks .stage.locked .said-it { font-size: 1.7rem; }
+.claps { position: sticky; bottom: max(8px, env(safe-area-inset-bottom, 0px)); z-index: 2; display: flex; justify-content: center; gap: 14px; }
+.claps[hidden] { display: none; }
+.claps button { position: relative; flex: 0 1 104px; height: 76px; padding: 0; border: 0; border-radius: 26px; background: var(--surface-hi); box-shadow: 0 5px 0 var(--bg-deep); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.claps button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bg-deep); }
+.claps svg { display: block; width: 50px; height: 50px; margin: auto; pointer-events: none; }
+.claps i { position: absolute; left: 50%; top: 12px; width: 50px; height: 50px; margin-left: -25px; pointer-events: none; animation: puff .9s ease-out both; }
+@keyframes puff { from { transform: scale(.8); } to { transform: translate(var(--sway), -150px) scale(1.15); opacity: 0; } }
+@media (max-height: 620px) { .claps button { height: 62px; } .claps svg, .claps i { width: 42px; height: 42px; } .claps i { margin-left: -21px; } }
